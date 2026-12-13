@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d1d">
+  <title>Rathinam Hackathon Hub</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d1d;--panel:#11182b;--panel2:#151e35;--text:#f4f6ff;--muted:#a3aec9;--line:#ffffff16;--violet:#9a71ff;--cyan:#49d9e8;--green:#57e2b1;--amber:#ffc56d;--red:#ff7f94}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#30205b55,transparent 36rem),radial-gradient(ellipse at 90% 25%,#164b6050,transparent 34rem),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.header{position:sticky;z-index:10;top:0;background:#090d1dcc;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.head-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--cyan));font-size:21px;box-shadow:0 6px 25px #49d9e833}.brand h1{font-size:18px;margin:0;letter-spacing:-.3px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.user-area{display:flex;align-items:center;gap:10px}.user-info{display:flex;align-items:center;gap:9px;color:#dfe5fa;font-size:13px}.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#28324a}.tag,.badge,.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;letter-spacing:.1px}.tag{background:#9a71ff22;color:#cbbaff}.btn{border:1px solid var(--line);background:#ffffff0b;padding:9px 14px;border-radius:11px;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-1px);border-color:#9a71ff80;background:#9a71ff20}.btn.primary{border:0;background:linear-gradient(110deg,#8d5cff,#28bccc);color:#fff;box-shadow:0 8px 24px #754cff30}.btn.ghost{color:var(--muted)}.btn.danger{color:#ffabb7;border-color:#ff7f9440}.btn.small{padding:6px 10px;font-size:12px}.demo{display:none;background:#ffc56d18;color:#ffd48e;border:1px solid #ffc56d45;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800}
+    .hero{padding:56px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:32px}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h2{font-size:clamp(34px,5vw,58px);letter-spacing:-2.2px;line-height:1.05;margin:12px 0 15px}.gradient-text{background:linear-gradient(100deg,#c1a8ff,var(--cyan));color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:620px;margin:0}.hero-side{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(145deg,#ffffff0b,#ffffff03);box-shadow:0 22px 60px #0002}.hero-side strong{display:block;font-size:14px}.hero-side p{font-size:13px;margin:5px 0 0}.hero-symbol{float:right;font-size:32px}
+    .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:9px 0 18px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:230px}.search input{padding-left:40px}.search span{position:absolute;left:14px;top:9px;color:var(--muted)}input,textarea,select{width:100%;border:1px solid var(--line);background:#090f20;color:var(--text);border-radius:11px;padding:10px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:#9a71ff;box-shadow:0 0 0 3px #9a71ff20}textarea{resize:vertical;min-height:142px}.filters{display:flex;gap:7px;flex-wrap:wrap}.chip{background:transparent;color:var(--muted);cursor:pointer;padding:7px 12px}.chip.active{background:#9a71ff24;color:#d9ccff;border-color:#9a71ff77}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;margin:25px 0 14px}.section-heading h2{margin:0;font-size:20px}.section-heading p{margin:2px 0 0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:28px}.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:19px;padding:20px;background:linear-gradient(145deg,#151e35f2,#101729f2);box-shadow:0 12px 35px #0002;animation:rise .45s both;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#9a71ff55}.card:before{content:"";height:2px;position:absolute;top:0;left:0;right:35%;background:linear-gradient(90deg,var(--violet),var(--cyan));opacity:.8}.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.card h3{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.4px}.card-sub{color:var(--muted);font-size:12px;margin:6px 0 13px}.status{white-space:nowrap}.status.open{color:var(--green);background:#57e2b118;border-color:#57e2b140}.status.soon{color:var(--amber);background:#ffc56d18;border-color:#ffc56d44}.status.closed{color:#ff9dad;background:#ff7f9418;border-color:#ff7f9440}.countdown{display:flex;gap:7px;margin:12px 0 17px}.timebox{flex:1;text-align:center;padding:9px 4px;border:1px solid #ffffff0d;border-radius:12px;background:#090e1e}.timebox b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}.timebox span{font-size:9px;text-transform:uppercase;color:var(--muted);letter-spacing:1px}.count-label{font-size:11px;color:var(--muted);margin-bottom:-7px}.timeline{display:grid;gap:7px;margin:14px 0}.milestone{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;color:#dce4f7;font-size:12px}.milestone.next{border-color:#49d9e888;background:#49d9e810;box-shadow:inset 3px 0 var(--cyan)}.milestone.past{opacity:.48}.milestone .tick{font-size:13px;color:var(--green)}.mile-name{flex:1}.mile-time{color:var(--muted);text-align:right;font-size:11px}.rounds{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}.round-pill{border-radius:7px;background:#ffffff0a;color:#c6cce0;padding:4px 8px;font-size:11px}.card-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.card-actions .btn{font-size:12px}.text-link{color:#bceff5;text-decoration:none}.text-link:hover{text-decoration:underline}.empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed #ffffff25;border-radius:18px;color:var(--muted)}.empty b{display:block;font-size:18px;color:#e8ecf8;margin-bottom:4px}.skeleton{height:320px;border-radius:18px;background:linear-gradient(90deg,#ffffff06,#ffffff12,#ffffff06);background-size:200% 100%;animation:shimmer 1.4s infinite}
+    .admin-panel,.reminders-panel{border:1px solid var(--line);border-radius:18px;padding:20px;background:#11182be8;margin:15px 0 28px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-title h2{font-size:18px;margin:0}.parse-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:#cad2e7;font-size:12px;margin:0 0 5px}.field.full{grid-column:1/-1}.field textarea{min-height:82px}.panel-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.hidden{display:none!important}.reminder-item{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:11px 0;font-size:13px}.reminder-item small{display:block;color:var(--muted)}.toast-stack{position:fixed;right:18px;bottom:18px;z-index:50;display:grid;gap:8px;width:min(360px,calc(100% - 36px))}.toast{border:1px solid #49d9e866;background:#121b30f5;box-shadow:0 12px 35px #0006;padding:12px 15px;border-radius:12px;animation:rise .25s}.toast.warn{border-color:#ffc56d88}.modal-backdrop{position:fixed;inset:0;background:#030611bb;backdrop-filter:blur(5px);z-index:40;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:#121a2e;border:1px solid #ffffff22;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0008}.modal h2{margin:0 0 4px}.modal p{margin:0 0 16px;color:var(--muted);font-size:13px}.modal .field{margin-bottom:11px}.footer{border-top:1px solid var(--line);padding:21px 0 30px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px}.pulse{animation:pulse 2s infinite}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes shimmer{to{background-position:-200% 0}}@keyframes pulse{50%{box-shadow:0 0 0 6px #49d9e81a}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:38px 0 25px}.hero-side{display:none}.cards{grid-template-columns:1fr}.head-inner{min-height:70px}.brand h1{font-size:15px}.brand p{font-size:10px}.user-info{max-width:145px}.user-info .user-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-heading{align-items:flex-start;flex-direction:column;gap:3px}}
+    @media(max-width:430px){.wrap{width:calc(100% - 24px)}.brand-mark{width:36px;height:36px}.brand{gap:9px}.user-area{gap:5px}.user-info{gap:5px}.user-info .tag{display:none}.head-inner{gap:8px}.btn{padding:8px 10px}.card{padding:16px}.timebox b{font-size:17px}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap head-inner">
+      <div class="brand"><div class="brand-mark">⚡</div><div><h1>Rathinam Hackathon Hub</h1><p>Rathinam Technical Campus · Coimbatore</p></div></div>
+      <div class="user-area"><span id="demoNote" class="demo">DEMO mode</span><div id="userInfo" class="user-info hidden"></div><button id="loginBtn" class="btn primary">Sign in with Google</button><button id="logoutBtn" class="btn hidden">Logout</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div><div class="eyebrow">Campus opportunities · Stay ahead</div><h2>Find your next <span class="gradient-text">big idea.</span></h2><p>Hackathon dates, rounds, and reminders ellame ore place-la. Find your team, build something awesome, and don't miss the deadline!</p></div>
+      <div class="hero-side"><span class="hero-symbol">🚀</span><strong>Un deadline-um miss panna koodadhu!</strong><p>Explore upcoming hackathons, track every milestone, and get timely reminders right here.</p></div>
+    </section>
+    <div id="adminPanel" class="admin-panel hidden">
+      <div class="panel-title"><div><h2>Admin · Hackathon editor</h2><div class="card-sub">Post details-a paste pannunga; auto-fill try pannum.</div></div><span class="tag">ADMIN</span></div>
+      <div class="field"><label for="sourcePost">WhatsApp hackathon post</label><textarea id="sourcePost" placeholder="Paste the full WhatsApp post here..."></textarea></div>
+      <div class="parse-row"><button id="samplePostBtn" class="btn small">Sample post</button><button id="parseBtn" class="btn small">Auto-fill details</button></div>
+      <form id="hackForm">
+        <input id="editingId" type="hidden">
+        <div class="form-grid">
+          <div class="field"><label for="hackName">Name</label><input id="hackName" required placeholder="Hackathon name"></div>
+          <div class="field"><label for="regLink">Registration link</label><input id="regLink" type="url" placeholder="https://..."></div>
+          <div class="field"><label for="regDeadline">Registration deadline</label><input id="regDeadline" type="datetime-local"></div>
+          <div class="field"><label for="subDeadline">Submission deadline</label><input id="subDeadline" type="datetime-local"></div>
+          <div class="field"><label for="shortlistDate">Shortlist announcement</label><input id="shortlistDate" type="datetime-local"></div>
+          <div class="field"><label for="finaleDate">Finale</label><input id="finaleDate" type="datetime-local"></div>
+          <div class="field full"><label for="roundsInput">Rounds (one per line)</label><textarea id="roundsInput" placeholder="Round 1: Idea submission&#10;Round 2: Prototype"></textarea></div>
+        </div>
+        <div class="panel-actions"><button id="publishBtn" type="submit" class="btn primary">Publish</button><button id="clearBtn" type="button" class="btn ghost">Clear</button></div>
+      </form>
+    </div>
+    <section id="remindersPanel" class="reminders-panel hidden">
+      <div class="panel-title"><div><h2>My reminders 🔔</h2><div class="card-sub">Un next deadlines inga quick-a paakalam.</div></div><button id="notifyBtn" class="btn small">Enable browser notifications</button></div>
+      <div id="myReminders"></div>
+    </section>
+    <div class="section-heading"><div><h2>Upcoming hackathons</h2><p>Deadlines nearest first · keep your momentum going</p></div><div id="resultCount" class="card-sub"></div></div>
+    <div class="toolbar">
+      <label class="search"><span>⌕</span><input id="searchBox" type="search" placeholder="Search hackathons..."></label>
+      <div class="filters" role="group" aria-label="Filter hackathons"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="open">Registration open</button><button class="chip" data-filter="week">Closing this week</button></div>
+    </div>
+    <div id="cards" class="cards"><div class="skeleton"></div><div class="skeleton"></div></div>
+    <footer class="footer"><span>Made for curious minds at Rathinam Technical Campus.</span><span>Build together. Learn together. ✨</span></footer>
+  </main>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <script type="module">
+    // Replace these placeholders with your Firebase project's web app config.
+    const firebaseConfig = {
+      apiKey: "YOUR_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT",
+      appId: "YOUR_APP_ID"
+    };
+    const ADMIN_EMAILS = ["admin@rathinam.in"];
+    const CAMPUS_DOMAIN = "";
+
+    const $ = (id) => document.getElementById(id);
+    const DEMO = firebaseConfig.apiKey === "YOUR_KEY";
+    let db, auth, currentUser = null, isAdmin = false, unsubscribeHackathons = null, unsubscribeRegistrations = null;
+    let hackathons = [], registrations = [], activeFilter = "all", tickTimer = null, reminderTimer = null;
+    const LOCAL_HACKS = "rathinam-hackathons-v1";
+    const LOCAL_REGS = "rathinam-registrations-v1";
+    const own = (value) => Object.prototype.hasOwnProperty.call(value, "value");
+
+    function seedDemo() {
+      if (localStorage.getItem(LOCAL_HACKS)) return;
+      const base = new Date();
+      const at = (days, hour = 23, minute = 59) => {
+        const d = new Date(base); d.setDate(d.getDate() + days); d.setHours(hour, minute, 0, 0); return d.toISOString();
+      };
+      const entries = [
+        {id:"demo-1",name:"Coimbatore Smart City Hackathon",registrationLink:"https://example.com/smartcity",registrationDeadline:at(8),submissionDeadline:at(16),shortlistDate:at(20,12),finaleDate:at(30,10),rounds:["Round 1 · Idea submission","Round 2 · Prototype","Grand Finale · Demo day"]},
+        {id:"demo-2",name:"Rathinam AI Innovation Challenge",registrationLink:"https://example.com/ai-challenge",registrationDeadline:at(3),submissionDeadline:at(12),shortlistDate:at(17,12),finaleDate:at(25,10),rounds:["Phase 1 · Problem statement","Phase 2 · Build sprint","Final pitch"]},
+        {id:"demo-3",name:"Green Campus Buildathon",registrationLink:"https://example.com/green-campus",registrationDeadline:at(14),submissionDeadline:at(22),shortlistDate:at(27,12),finaleDate:at(38,10),rounds:["Stage 1 · Proposal","Stage 2 · Working model","Demo day"]}
+      ];
+      localStorage.setItem(LOCAL_HACKS, JSON.stringify(entries));
+    }
+
+    // The local shim intentionally mirrors the subset of Firebase used below.
+    const memory = {
+      listeners: new Set(),
+      read(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (error) { console.error("Could not read local demo data", error); return []; } },
+      write(key, value) { localStorage.setItem(key, JSON.stringify(value)); },
+      emit() { for (const listener of this.listeners) listener(); }
+    };
+    let collection, doc, query, orderBy, where, onSnapshot, addDoc, updateDoc, deleteDoc;
+    const localItems = (name) => memory.read(name === "hackathons" ? LOCAL_HACKS : LOCAL_REGS);
+    const shimOnSnapshot = (ref, next, error = console.error) => {
+      const emit = () => {
+        try {
+          let items = localItems(ref.name);
+          for (const constraint of (ref.constraints || [])) if (constraint.type === "where" && constraint.op === "==") items = items.filter(item => item[constraint.field] === constraint.value);
+          for (const constraint of (ref.constraints || [])) if (constraint.type === "orderBy") items.sort((a,b) => (a[constraint.field] || "").localeCompare(b[constraint.field] || "") * (constraint.direction === "desc" ? -1 : 1));
+          next({docs:items.map(item => ({id:item.id,data:()=>({...item})}))});
+        } catch (err) { error(err); }
+      };
+      memory.listeners.add(emit); emit(); return () => memory.listeners.delete(emit);
+    };
+    const shimAddDoc = async (ref, data) => {
+      const items = localItems(ref.name), id = `${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+      items.push({...data,id}); memory.write(ref.name === "hackathons" ? LOCAL_HACKS : LOCAL_REGS,items); memory.emit(); return {id};
+    };
+    const shimUpdateDoc = async (ref, data) => {
+      const items = localItems(ref.name), index = items.findIndex(item => item.id === ref.id);
+      if (index < 0) throw new Error("Document not found");
+      items[index] = {...items[index],...data}; memory.write(ref.name === "hackathons" ? LOCAL_HACKS : LOCAL_REGS,items); memory.emit();
+    };
+    const shimDeleteDoc = async (ref) => {
+      const key = ref.name === "hackathons" ? LOCAL_HACKS : LOCAL_REGS;
+      memory.write(key,localItems(ref.name).filter(item => item.id !== ref.id)); memory.emit();
+    };
+    let onAuthStateChanged, signInWithPopup, signOut, GoogleAuthProvider;
+    if (DEMO) {
+      collection = (_db, name) => ({kind:"collection",name});
+      doc = (_db, name, id) => ({kind:"doc",name,id});
+      query = (ref, ...constraints) => ({...ref,constraints});
+      orderBy = (field, direction = "asc") => ({type:"orderBy",field,direction});
+      where = (field, op, value) => ({type:"where",field,op,value});
+      onSnapshot = shimOnSnapshot; addDoc = shimAddDoc; updateDoc = shimUpdateDoc; deleteDoc = shimDeleteDoc;
+      seedDemo(); $("demoNote").style.display = "inline-block";
+      onAuthStateChanged = (_auth, callback) => { queueMicrotask(() => callback(JSON.parse(localStorage.getItem("rathinam-demo-user") || "null"))); return () => {}; };
+      signInWithPopup = async () => {
+        const admin = window.confirm("OK = Admin, Cancel = Student");
+        const user = admin ? {uid:"demo-admin",email:ADMIN_EMAILS[0],displayName:"Rathinam Admin",photoURL:""} : {uid:"demo-student",email:"student@gmail.com",displayName:"Campus Student",photoURL:""};
+        localStorage.setItem("rathinam-demo-user",JSON.stringify(user)); memory.emit(); return {user};
+      };
+      signOut = async () => { localStorage.removeItem("rathinam-demo-user"); location.reload(); };
+    } else {
+      const [{initializeApp},{getAuth,GoogleAuthProvider:Provider,onAuthStateChanged:authState,signInWithPopup:login,signOut:logout},{getFirestore,collection:col,doc:documentRef,query:q,orderBy:ob,where:condition,onSnapshot:snapshot,addDoc:add,updateDoc:update,deleteDoc:remove}] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+      ]);
+      const app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app);
+      GoogleAuthProvider = Provider; onAuthStateChanged = authState; signInWithPopup = login; signOut = logout;
+      collection=col; doc=documentRef; query=q; orderBy=ob; where=condition; onSnapshot=snapshot; addDoc=add; updateDoc=update; deleteDoc=remove;
+    }
+    if (DEMO) { db = {}; auth = {}; }
+
+    function toast(message, warn = false) {
+      const node = document.createElement("div"); node.className = `toast${warn ? " warn" : ""}`; node.textContent = message;
+      $("toastStack").append(node); setTimeout(() => node.remove(),5000);
+    }
+    function escapeHtml(text = "") {
+      return String(text).replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function dateValue(value) { const date = value ? new Date(value) : null; return date && !Number.isNaN(date.getTime()) ? date : null; }
+    function milestones(hack) {
+      return [
+        ["Registration deadline",hack.registrationDeadline],
+        ["Submission deadline",hack.submissionDeadline],
+        ["Shortlist announcement",hack.shortlistDate],
+        ["Finale",hack.finaleDate]
+      ].map(([label,value]) => ({label,date:dateValue(value)})).filter(item => item.date).sort((a,b)=>a.date-b.date);
+    }
+    function upcomingMilestones(hack, now = new Date()) { return milestones(hack).filter(item => item.date > now); }
+    function latestDate(hack) { const items = milestones(hack); return items.length ? items[items.length-1].date : null; }
+    function formatDate(date) {
+      return new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}).format(date);
+    }
+    function toLocalInput(date) {
+      const pad = value => String(value).padStart(2,"0");
+      return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+    function inputValue(value) {
+      const date = dateValue(value);
+      return date ? toLocalInput(date) : "";
+    }
+    function formatRemaining(ms) {
+      if (ms <= 0) return "Passed";
+      const sec = Math.floor(ms/1000), days = Math.floor(sec/86400), hours = Math.floor(sec%86400/3600), mins = Math.floor(sec%3600/60), seconds = sec%60;
+      return `${days}d ${hours}h ${mins}m ${seconds}s`;
+    }
+    function registrationStatus(hack, now = new Date()) {
+      const deadline = dateValue(hack.registrationDeadline);
+      if (!deadline || deadline <= now) return {text:"Registration closed",className:"closed"};
+      if (deadline - now < 86400000) return {text:"Closing soon",className:"soon"};
+      return {text:"Registration open",className:"open"};
+    }
+    function isExpired(hack, now = new Date()) { const latest = latestDate(hack); return latest ? latest <= now : false; }
+
+    function parseDateFromLine(line, now = new Date()) {
+      const monthPattern = "(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)";
+      const monthNames = {jan:0,january:0,feb:1,february:1,mar:2,march:2,apr:3,april:3,may:4,jun:5,june:5,jul:6,july:6,aug:7,august:7,sep:8,sept:8,september:8,oct:9,october:9,nov:10,november:10,dec:11,december:11};
+      const patterns = [
+        new RegExp(`\\b${monthPattern}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?\\b`,"i"),
+        new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${monthPattern}\\.?\\s*(?:,?\\s*(\\d{4}))?\\b`,"i"),
+        /\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/
+      ];
+      let match, month, day, year;
+      match = patterns[0].exec(line);
+      if (match) { month=monthNames[match[1].toLowerCase().replace(".","")]; day=Number(match[2]); year=match[3] ? Number(match[3]) : null; }
+      if (!match) {
+        match = patterns[1].exec(line);
+        if (match) { day=Number(match[1]); month=monthNames[match[2].toLowerCase().replace(".","")]; year=match[3] ? Number(match[3]) : null; }
+      }
+      if (!match) {
+        match = patterns[2].exec(line);
+        if (match) { day=Number(match[1]); month=Number(match[2])-1; year=Number(match[3]); }
+      }
+      if (!match || month < 0 || month > 11 || day < 1 || day > 31) return null;
+      const timeMatch = /\b(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\b/i.exec(line);
+      let hour = 23, minute = 59;
+      if (timeMatch) {
+        hour = Number(timeMatch[1]); minute = Number(timeMatch[2] || 0);
+        const meridiem = timeMatch[3].toUpperCase();
+        if (hour < 1 || hour > 12 || minute > 59) return null;
+        hour = hour % 12 + (meridiem === "PM" ? 12 : 0);
+      }
+      year ||= now.getFullYear();
+      let result = new Date(year,month,day,hour,minute,0,0);
+      if (result.getMonth() !== month || result.getDate() !== day) return null;
+      if (!match[3] && result.getTime() < now.getTime() - 90*86400000) result = new Date(year+1,month,day,hour,minute,0,0);
+      return result;
+    }
+    function parsePost(text, now = new Date()) {
+      const lines = text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+      const clean = value => value.replace(/[\p{Extended_Pictographic}*_~#]/gu,"").trim();
+      const title = clean(lines[0] || "");
+      const url = text.match(/https?:\/\/[^\s<>]+/i)?.[0]?.replace(/[),.;]+$/,"") || "";
+      const output = {name:title,registrationLink:url,registrationDeadline:"",submissionDeadline:"",shortlistDate:"",finaleDate:"",rounds:[]};
+      for (const line of lines) {
+        if (/round|stage|phase/i.test(line)) output.rounds.push(clean(line));
+        const date = parseDateFromLine(line,now);
+        if (!date) continue;
+        let target = "";
+        if (/shortlist|result|announce/i.test(line)) target="shortlistDate";
+        else if (/final|grand|demo day|pitch day/i.test(line)) target="finaleDate";
+        else if (/submi|idea|ppt|prototype/i.test(line)) target="submissionDeadline";
+        else if (/regist|apply|last date|deadline|closes/i.test(line)) target="registrationDeadline";
+        if (target && !output[target]) output[target]=toLocalInput(date);
+      }
+      return output;
+    }
+    function samplePost() {
+      return `🚀 *Coimbatore FutureTech Hackathon 2027* 🚀
+Registration closes: 18 Jan 2027, 11:59 PM
+Idea submission deadline: 25 Jan 2027, 11:59 PM
+Shortlist announcement: 30 Jan 2027, 5 PM
+Grand finale demo day: 10 Feb 2027
+Rounds: Round 1 - Idea submission
+Round 2 - Prototype build
+Register now: https://example.com/futuretech`;
+    }
+    function setForm(data = {}) {
+      $("hackName").value = data.name || ""; $("regLink").value = data.registrationLink || "";
+      $("regDeadline").value = inputValue(data.registrationDeadline); $("subDeadline").value = inputValue(data.submissionDeadline);
+      $("shortlistDate").value = inputValue(data.shortlistDate); $("finaleDate").value = inputValue(data.finaleDate);
+      $("roundsInput").value = (data.rounds || []).join("\n");
+    }
+    function formData() {
+      return {name:$("hackName").value.trim(),registrationLink:$("regLink").value.trim(),registrationDeadline:$("regDeadline").value || "",submissionDeadline:$("subDeadline").value || "",shortlistDate:$("shortlistDate").value || "",finaleDate:$("finaleDate").value || "",rounds:$("roundsInput").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),updatedAt:new Date().toISOString()};
+    }
+    function calendarLink(hack) {
+      const first = upcomingMilestones(hack)[0]; if (!first) return "";
+      const end = new Date(first.date.getTime()+3600000);
+      const stamp = date => date.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+      const url = new URL("https://calendar.google.com/calendar/render");
+      url.searchParams.set("action","TEMPLATE"); url.searchParams.set("text",`${hack.name} · ${first.label}`);
+      url.searchParams.set("dates",`${stamp(first.date)}/${stamp(end)}`); url.searchParams.set("details",`Rathinam Hackathon Hub reminder for ${first.label}.`);
+      return url.toString();
+    }
+    function shareLink(hack) {
+      const text = `${hack.name} — ${hack.registrationLink || "Check out this hackathon!"}`;
+      return `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+    function renderCard(hack,index) {
+      const now = new Date(), status = registrationStatus(hack,now), allMilestones = milestones(hack), next = allMilestones.find(item=>item.date>now);
+      const registered = registrations.some(item=>item.hackathonId===hack.id && item.email===currentUser?.email);
+      const rounds = Array.isArray(hack.rounds) ? hack.rounds : [];
+      const adminActions = isAdmin ? `<button class="btn small edit-btn" data-id="${escapeHtml(hack.id)}">Edit</button><button class="btn small danger delete-btn" data-id="${escapeHtml(hack.id)}">Delete</button>` : "";
+      const timeline = allMilestones.map(item=>`<div class="milestone ${item.date<=now?"past":item===next?"next":""}"><span class="tick">${item.date<=now?"✓":"◇"}</span><span class="mile-name">${escapeHtml(item.label)}</span><span class="mile-time">${escapeHtml(formatDate(item.date))}</span></div>`).join("");
+      return `<article class="card" style="animation-delay:${Math.min(index*45,270)}ms" data-card="${escapeHtml(hack.id)}">
+        <div class="card-top"><div><h3>${escapeHtml(hack.name || "Untitled hackathon")}</h3><div class="card-sub">${hack.registrationLink ? "Official opportunity ·" : "Rathinam opportunity"} ${escapeHtml(hack.organizer || "")}</div></div><span class="badge status ${status.className}">${status.text}</span></div>
+        ${next?`<div class="count-label">NEXT UP · ${escapeHtml(next.label)}</div><div class="countdown" data-countdown="${escapeHtml(hack.id)}" data-date="${next.date.toISOString()}">${countdownBoxes(next.date-now)}</div>`:`<div class="card-sub">All milestones completed. Nalla pannirukeenga! ✓</div>`}
+        <div class="timeline">${timeline || '<div class="card-sub">Milestone dates coming soon.</div>'}</div>
+        ${rounds.length?`<div class="rounds">${rounds.map(round=>`<span class="round-pill">${escapeHtml(round)}</span>`).join("")}</div>`:""}
+        <div class="card-actions">${hack.registrationLink?`<a class="btn primary" href="${escapeHtml(hack.registrationLink)}" target="_blank" rel="noopener noreferrer">Register ↗</a>`:`<button class="btn" disabled>Registration link soon</button>`}
+        ${currentUser?`<button class="btn reminder-btn ${registered?"":"pulse"}" data-id="${escapeHtml(hack.id)}" ${registered?"disabled":""}>${registered?"Reminders on ✓":"Remind me 🔔"}</button>`:`<button class="btn reminder-login">Sign in to remind me</button>`}
+        ${next?`<a class="text-link" href="${escapeHtml(shareLink(hack))}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="text-link" href="${escapeHtml(calendarLink(hack))}" target="_blank" rel="noopener noreferrer">＋ Calendar</a>`:""}${adminActions}</div>
+      </article>`;
+    }
+    function countdownBoxes(ms) {
+      const sec=Math.max(0,Math.floor(ms/1000)), parts=[Math.floor(sec/86400),Math.floor(sec%86400/3600),Math.floor(sec%3600/60),sec%60], labels=["Days","Hrs","Min","Sec"];
+      return parts.map((value,i)=>`<div class="timebox"><b>${String(value).padStart(2,"0")}</b><span>${labels[i]}</span></div>`).join("");
+    }
+    function render() {
+      const search = $("searchBox").value.trim().toLowerCase(), now = new Date();
+      let visible = hackathons.filter(hack=>!isExpired(hack,now));
+      if(search) visible=visible.filter(hack=>`${hack.name} ${(hack.rounds||[]).join(" ")}`.toLowerCase().includes(search));
+      if(activeFilter==="open") visible=visible.filter(hack=>registrationStatus(hack,now).className!=="closed");
+      if(activeFilter==="week") visible=visible.filter(hack=>{const deadline=dateValue(hack.registrationDeadline);return deadline && deadline>now && deadline-now<=7*86400000;});
+      visible.sort((a,b)=>(upcomingMilestones(a,now)[0]?.date.getTime()||Infinity)-(upcomingMilestones(b,now)[0]?.date.getTime()||Infinity));
+      $("resultCount").textContent=`${visible.length} ${visible.length===1?"opportunity":"opportunities"}`;
+      $("cards").innerHTML=visible.length?visible.map(renderCard).join(""):'<div class="empty"><b>Inga hackathons match aagala.</b>Search/filter change pannunga, or later check back for new opportunities. 🚀</div>';
+      renderMyReminders(); scheduleExpiredCleanup();
+    }
+    function renderMyReminders() {
+      if(!currentUser) { $("remindersPanel").classList.add("hidden"); return; }
+      $("remindersPanel").classList.remove("hidden");
+      const items=registrations.filter(item=>item.email===currentUser.email).map(reg=>({reg,hack:hackathons.find(h=>h.id===reg.hackathonId)})).filter(x=>x.hack).map(({reg,hack})=>({reg,hack,next:upcomingMilestones(hack)[0]})).filter(x=>x.next).sort((a,b)=>a.next.date-b.next.date);
+      $("myReminders").innerHTML=items.length?items.map(({hack,next})=>`<div class="reminder-item"><div><b>${escapeHtml(hack.name)}</b><small>${escapeHtml(next.label)} · ${escapeHtml(formatDate(next.date))}</small></div><b>${escapeHtml(formatRemaining(next.date-Date.now()))}</b></div>`).join(""):'<div class="card-sub">Innum reminders illa. Hackathon card-la Remind me tap pannunga!</div>';
+    }
+    function startTimers() {
+      clearInterval(tickTimer); clearInterval(reminderTimer);
+      tickTimer=setInterval(()=>{
+        for(const node of document.querySelectorAll("[data-countdown]")) {
+          const date=new Date(node.dataset.date), ms=date-Date.now(); node.innerHTML=countdownBoxes(ms);
+        }
+        for(const node of document.querySelectorAll(".reminder-item b:last-child")) { void node; }
+        renderMyReminders();
+      },1000);
+      reminderTimer=setInterval(checkReminderNotifications,60000);
+    }
+    function scheduleExpiredCleanup() {
+      if(!isAdmin || !DEMO && !currentUser) return;
+      const expired=hackathons.filter(isExpired);
+      for(const hack of expired) {
+        if(hack._cleanup) continue;
+        hack._cleanup=true;
+        deleteDoc(doc(db,"hackathons",hack.id)).catch(error=>{hack._cleanup=false;console.error(error);toast("Expired hackathon cleanup failed.",true);});
+      }
+    }
+    function listenForHackathons() {
+      unsubscribeHackathons?.();
+      unsubscribeHackathons=onSnapshot(collection(db,"hackathons"),snapshot=>{
+        hackathons=snapshot.docs.map(item=>({id:item.id,...item.data()})); render();
+      },error=>{console.error(error);toast("Hackathons load aagala. Firebase settings check pannunga.",true);});
+    }
+    function listenForRegistrations() {
+      unsubscribeRegistrations?.(); unsubscribeRegistrations=null;
+      registrations=[];
+      if(!currentUser) { renderMyReminders(); return; }
+      const ref=DEMO?query(collection(db,"registrations"),where("email","==",currentUser.email)):query(collection(db,"registrations"),where("email","==",currentUser.email));
+      unsubscribeRegistrations=onSnapshot(ref,snapshot=>{registrations=snapshot.docs.map(item=>({id:item.id,...item.data()}));render();checkReminderNotifications();},error=>{console.error(error);toast("Reminders load panna mudiyala.",true);});
+    }
+    function updateAuthUI(user) {
+      currentUser=user; isAdmin=!!user && ADMIN_EMAILS.map(email=>email.toLowerCase()).includes((user.email||"").toLowerCase());
+      $("loginBtn").classList.toggle("hidden",!!user); $("logoutBtn").classList.toggle("hidden",!user);
+      $("userInfo").classList.toggle("hidden",!user); $("adminPanel").classList.toggle("hidden",!isAdmin);
+      $("userInfo").innerHTML=user?`${user.photoURL?`<img class="avatar" src="${escapeHtml(user.photoURL)}" alt="">`:'<div class="avatar" aria-hidden="true"></div>'}<span class="user-name">${escapeHtml(user.displayName||user.email)}</span>${isAdmin?'<span class="tag">Admin</span>':""}`:"";
+      if(isAdmin) listenForHackathons();
+      listenForRegistrations(); render();
+    }
+    function allowedAccount(user) {
+      if(!user?.email) return false;
+      if(ADMIN_EMAILS.map(email=>email.toLowerCase()).includes(user.email.toLowerCase())) return true;
+      return !CAMPUS_DOMAIN || user.email.toLowerCase().endsWith(`@${CAMPUS_DOMAIN.toLowerCase().replace(/^@/,"")}`);
+    }
+    function openReminderModal(hack) {
+      const root=$("modalRoot");
+      root.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Remind me 🔔</h2><p>${escapeHtml(hack.name)}-oda deadlines miss aagama paathukalam.</p><form id="reminderForm"><div class="field"><label>Name</label><input name="name" required value="${escapeHtml(currentUser.displayName||"")}"></div><div class="field"><label>College</label><input name="college" required value="Rathinam Technical Campus"></div><div class="field"><label>Department</label><input name="department" required placeholder="e.g. CSE"></div><div class="field"><label>Year</label><select name="year" required><option value="">Select year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Other</option></select></div><div class="panel-actions"><button class="btn primary" type="submit">Save reminder</button><button class="btn ghost cancel-modal" type="button">Cancel</button></div></form></section></div>`;
+      root.querySelector(".cancel-modal").onclick=()=>root.innerHTML="";
+      root.querySelector(".modal-backdrop").addEventListener("click",event=>{if(event.target===event.currentTarget)root.innerHTML="";});
+      root.querySelector("#reminderForm").addEventListener("submit",async event=>{
+        event.preventDefault(); const data=Object.fromEntries(new FormData(event.currentTarget).entries());
+        try {
+          await addDoc(collection(db,"registrations"),{...data,email:currentUser.email,hackathonId:hack.id,futureMilestones:upcomingMilestones(hack).map(item=>({label:item.label,date:item.date.toISOString()})),createdAt:new Date().toISOString()});
+          root.innerHTML=""; toast("Reminder set! Deadline vandha notify pannuren 🔔"); render(); checkReminderNotifications();
+        } catch(error) { console.error(error); toast("Reminder save aagala. Try again.",true); }
+      });
+    }
+    function notificationKey(hackId,date,kind) { return `rathinam-notified-${currentUser?.email}-${hackId}-${date}-${kind}`; }
+    function sendReminder(message,key) {
+      if(localStorage.getItem(key)) return;
+      localStorage.setItem(key,"1"); toast(message);
+      if(Notification.permission==="granted") new Notification("Rathinam Hackathon Hub",{body:message});
+    }
+    function checkReminderNotifications() {
+      if(!currentUser) return;
+      const now=Date.now(), thresholds=[{ms:3*86400000,label:"3 days"},{ms:86400000,label:"1 day"},{ms:3*3600000,label:"3 hours"},{ms:3600000,label:"1 hour"}];
+      for(const reg of registrations.filter(item=>item.email===currentUser.email)) {
+        const hack=hackathons.find(item=>item.id===reg.hackathonId); if(!hack) continue;
+        for(const milestone of milestones(hack)) {
+          const remaining=milestone.date.getTime()-now; if(remaining<=0) continue;
+          const keyBase=notificationKey(hack.id,milestone.date.toISOString(),"");
+          const already=thresholds.some(item=>localStorage.getItem(keyBase+item.ms));
+          if(!already && remaining<3*86400000 && !localStorage.getItem(keyBase+"late")) {
+            sendReminder(`${hack.name}: ${milestone.label} in ${formatRemaining(remaining)}.`,keyBase+"late");
+            continue;
+          }
+          const due=thresholds.filter(item=>remaining<=item.ms && remaining>item.ms-60000 && !localStorage.getItem(keyBase+item.ms));
+          for(const item of due) sendReminder(`${hack.name}: ${milestone.label} in ${item.label}!`,keyBase+item.ms);
+        }
+      }
+    }
+
+    $("loginBtn").addEventListener("click",async()=>{
+      try {
+        const result=await signInWithPopup(auth,DEMO?null:new GoogleAuthProvider());
+        if(!allowedAccount(result.user)) { await signOut(auth); toast(CAMPUS_DOMAIN?`Use your @${CAMPUS_DOMAIN} account to sign in.`:"This account is not allowed.",true); return; }
+        if(DEMO) updateAuthUI(result.user);
+      } catch(error) { console.error(error); toast("Sign in failed. Please try again.",true); }
+    });
+    $("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);if(DEMO)updateAuthUI(null);}catch(error){console.error(error);toast("Logout failed.",true);}});
+    if(DEMO) onAuthStateChanged(auth,user=>updateAuthUI(user));
+    else onAuthStateChanged(auth,user=>{if(user&&!allowedAccount(user)){signOut(auth).catch(console.error);toast(`Only ${CAMPUS_DOMAIN} accounts can sign in.`,true);return;}updateAuthUI(user);});
+    $("samplePostBtn").addEventListener("click",()=>{$("sourcePost").value=samplePost();toast("Sample post ready. Auto-fill click pannunga!");});
+    $("parseBtn").addEventListener("click",()=>{
+      const parsed=parsePost($("sourcePost").value);
+      if(!parsed.name && !parsed.registrationLink && !parsed.registrationDeadline && !parsed.submissionDeadline && !parsed.shortlistDate && !parsed.finaleDate && !parsed.rounds.length) {toast("Post-la details detect aagala. Text check pannunga.",true);return;}
+      setForm(parsed); toast("Details fill panniten — publish panna munnaadi verify pannunga.");
+    });
+    $("hackForm").addEventListener("submit",async event=>{
+      event.preventDefault(); if(!isAdmin){toast("Admin access venum.",true);return;}
+      const data=formData(); if(!data.name){toast("Hackathon name required.",true);return;}
+      const id=$("editingId").value;
+      try {
+        if(id) {await updateDoc(doc(db,"hackathons",id),data);toast("Hackathon updated!");}
+        else {await addDoc(collection(db,"hackathons"),{...data,createdAt:new Date().toISOString()});toast("Published! Ippo ellarukkum visible.");}
+        clearEditor();
+      } catch(error) {console.error(error);toast("Save aagala. Firebase rules/config check pannunga.",true);}
+    });
+    function clearEditor(){ $("hackForm").reset(); $("sourcePost").value=""; $("editingId").value=""; $("publishBtn").textContent="Publish"; }
+    $("clearBtn").addEventListener("click",clearEditor);
+    $("cards").addEventListener("click",async event=>{
+      const edit=event.target.closest(".edit-btn"), remove=event.target.closest(".delete-btn"), remind=event.target.closest(".reminder-btn");
+      if(edit){const hack=hackathons.find(item=>item.id===edit.dataset.id);if(hack){setForm(hack);$("editingId").value=hack.id;$("publishBtn").textContent="Update";$("adminPanel").scrollIntoView({behavior:"smooth"});}return;}
+      if(remove){const hack=hackathons.find(item=>item.id===remove.dataset.id);if(hack&&window.confirm(`Delete "${hack.name}"?`)){try{await deleteDoc(doc(db,"hackathons",hack.id));toast("Hackathon deleted.");}catch(error){console.error(error);toast("Delete failed.",true);}}return;}
+      if(remind){const hack=hackathons.find(item=>item.id===remind.dataset.id);if(hack)openReminderModal(hack);return;}
+      if(event.target.closest(".reminder-login")) toast("Reminders save panna sign in pannunga.");
+    });
+    $("searchBox").addEventListener("input",render);
+    document.querySelector(".filters").addEventListener("click",event=>{const chip=event.target.closest(".chip");if(!chip)return;activeFilter=chip.dataset.filter;document.querySelectorAll(".chip").forEach(item=>item.classList.toggle("active",item===chip));render();});
+    $("notifyBtn").addEventListener("click",async()=>{
+      if(!("Notification" in window)){toast("Browser notifications indha browser-la available illa.",true);return;}
+      const permission=await Notification.requestPermission();
+      if(permission==="granted"){toast("Browser notifications enabled! 🔔");checkReminderNotifications();}
+      else toast("Notifications allow pannala. Browser settings-la enable pannunga.",true);
+    });
+    // Parser smoke checks are kept local and fail visibly in the console.
+    const parserSample=parsePost(samplePost());
+    console.assert(parserSample.name==="Coimbatore FutureTech Hackathon 2027","Sample title parsing failed");
+    console.assert(!!parserSample.registrationDeadline && !!parserSample.submissionDeadline && !!parserSample.shortlistDate && !!parserSample.finaleDate,"Sample milestone parsing failed");
+    console.assert(parseDateFromLine("10 marketing tips")===null,"Parser incorrectly matched a month inside a word");
+    listenForHackathons(); startTimers();
+  </script>
+</body>
+</html>

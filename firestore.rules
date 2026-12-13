@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Keep this allowlist in sync with ADMIN_EMAILS in index.html.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'admin@rathinam.in'
+        ];
+    }
+
+    match /hackathons/{hackathonId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /registrations/{registrationId} {
+      allow create: if request.auth != null
+        && request.resource.data.email == request.auth.token.email;
+      allow read: if request.auth != null
+        && (resource.data.email == request.auth.token.email || isAdmin());
+      allow update, delete: if false;
+    }
+  }
+}
