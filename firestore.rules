@@ -1,24 +1,83 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Keep this allowlist in sync with ADMIN_EMAILS in index.html.
+    // Keep this trusted allowlist synchronized with ADMIN_EMAILS in index.html.
+    function signedIn() {
+      return request.auth != null;
+    }
+
     function isAdmin() {
-      return request.auth != null
+      return signedIn()
         && request.auth.token.email in [
           'admin@rathinam.in'
         ];
     }
 
+    function isStandardRole(role) {
+      return role in ['student', 'tutor'];
+    }
+
+    function isAssignableRole(role) {
+      return role in [
+        'student', 'tutor', 'hod', 'dean', 'principal',
+        'college management', 'admin'
+      ];
+    }
+
     match /hackathons/{hackathonId} {
       allow read: if true;
-      allow create, update, delete: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.email == request.auth.token.email
+        && (
+          isAdmin() && request.resource.data.role == 'admin'
+          || isStandardRole(request.resource.data.role)
+        )
+        && request.resource.data.roleRequested in [
+          '', 'hod', 'dean', 'principal', 'college management', 'admin'
+        ];
+      allow update: if (
+          isAdmin()
+          && isAssignableRole(request.resource.data.role)
+          && request.resource.data.roleRequested in [
+            '', 'hod', 'dean', 'principal', 'college management', 'admin'
+          ]
+        )
+        || (
+          signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.roleRequested == resource.data.roleRequested
+        );
+      allow delete: if isAdmin();
     }
 
     match /registrations/{registrationId} {
-      allow create: if request.auth != null
-        && request.resource.data.email == request.auth.token.email;
-      allow read: if request.auth != null
-        && (resource.data.email == request.auth.token.email || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.hackathonId is string
+        && registrationId == request.auth.uid + '_' + request.resource.data.hackathonId
+        && request.resource.data.hackathonName is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.college == 'Rathinam Technical Campus'
+        && request.resource.data.department is string
+        && request.resource.data.department.size() > 0
+        && request.resource.data.academicYear is string
+        && request.resource.data.futureMilestones is list;
+      allow read: if signedIn()
+        && (resource.data.uid == request.auth.uid || isAdmin());
       allow update, delete: if false;
     }
   }
